@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multi-Category Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Multi-Category Quiz</h1>
+      <p>Select a category and test yourself (60 seconds per question, 10 questions)</p>
+    </header>
+
+    <section class="cards" id="category-cards">
+      <button class="card" data-cat="c">C</button>
+      <button class="card" data-cat="cpp-procedural">C++ (Procedural)</button>
+      <button class="card" data-cat="cpp-oops">C++ (OOPs)</button>
+      <button class="card" data-cat="java">Java</button>
+      <button class="card" data-cat="python">Python</button>
+      <button class="card" data-cat="sql">SQL</button>
+      <button class="card" data-cat="react">React</button>
+    </section>
+
+    <footer class="home-footer">
+      <button id="dark-toggle">Toggle Theme</button>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-cat');
+          localStorage.setItem('selectedCategory', cat);
+          localStorage.removeItem('score');
+          localStorage.removeItem('total');
+          window.location.href = 'quiz.html';
+        });
+      });
+
+      const darkToggle = document.getElementById('dark-toggle');
+      darkToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('themeDark', isDark ? '1' : '0');
+      });
+
+      // restore theme
+      if (localStorage.getItem('themeDark') === '1') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Result</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card result-card">
+      <h2>Your Result</h2>
+      <p id="score-text">You scored 0/10</p>
+      <p id="percentage-text">Percentage: 0%</p>
+
+      <div class="controls">
+        <button id="retry-btn">Try Again</button>
+        <button id="go-home-btn" class="secondary">Go to Home</button>
+      </div>
+
+      <div id="best-score" class="small" style="margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const score = parseInt(localStorage.getItem('score')) || 0;
+    const total = parseInt(localStorage.getItem('total')) || 10;
+    document.getElementById('score-text').textContent = `You scored ${score}/${total}`;
+    document.getElementById('percentage-text').textContent =
+      `Percentage: ${((score/total)*100).toFixed(0)}%`;
+
+    const cat = localStorage.getItem('selectedCategory') || 'unknown';
+    const bestKey = `best_${cat}`;
+    const prevBest = parseInt(localStorage.getItem(bestKey)) || 0;
+    if (score > prevBest) {
+      localStorage.setItem(bestKey, score);
+      document.getElementById('best-score').textContent = `New best for ${cat}: ${score}/${total}`;
+    } else {
+      document.getElementById('best-score').textContent = `Best for ${cat}: ${prevBest}/${total}`;
+    }
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      window.location.href = 'quiz.html';
+    });
+    document.getElementById('go-home-btn').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

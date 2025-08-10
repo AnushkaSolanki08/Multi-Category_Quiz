@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container fullscreen">
+    <header>
+      <h2 id="quiz-title">Quiz</h2>
+      <div class="meta">
+        <div id="progress">Question 0 of 10</div>
+        <div id="timer">Time Left: <span id="time">60</span>s</div>
+      </div>
+    </header>
+
+    <section id="question-section" class="card">
+      <div id="question-container"></div>
+      <div id="options-container"></div>
+
+      <div class="controls">
+        <div class="left">
+          <button id="prev-btn" class="secondary">Prev</button>
+        </div>
+        <div class="center">
+          <button id="next-btn">Next</button>
+          <button id="submit-btn" class="accent">Submit</button>
+        </div>
+        <div class="right">
+          <button id="home-btn" class="secondary">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="home-footer">
+      <button id="dark-toggle-quiz">Toggle Theme</button>
+    </footer>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
